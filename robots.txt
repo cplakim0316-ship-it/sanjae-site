@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /_posts/
+Disallow: /tools/
 
 Sitemap: https://xn--o80bq8pka007cqa248hvra.kr/sitemap.xml
