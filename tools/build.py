@@ -65,7 +65,7 @@ for p in posts:
     write(p["url"][1:], page(p["title"], p["summary"], p["url"], main, f'<script type="application/ld+json">{ld}</script>\n'))
 write("news/index.html", page("산재 소식", "산재 관련 뉴스와 법령, 판결을 공인노무사가 쉽게 풀어 설명합니다.", "/news/",
     f'<section class="band"><div class="wrap"><div class="head"><h1>산재 소식</h1><p class="lead">산재 관련 뉴스와 법령, 판결을 쉽게 풀어 설명합니다.</p></div>\n      <ul class="posts">\n{items(posts)}\n      </ul></div></section>'))
-index = re.sub(r"(<!-- posts -->).*?(\s*<!-- /posts -->)", lambda m: m[1] + "\n" + items(posts[:3]) + m[2], index, flags=re.S)
+index = re.sub(r"(<!-- posts -->).*?(\s*<!-- /posts -->)", lambda m: m[1] + "\n" + items(posts[:5]) + m[2], index, flags=re.S)
 write("index.html", index)
 urls = [("/", posts[0]["date"] if posts else None), ("/news/", posts[0]["date"] if posts else None)] + [(p["url"], p["date"]) for p in posts]
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{BASE}{u}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>\n" for u, d in urls) + "</urlset>\n")

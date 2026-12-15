@@ -175,8 +175,7 @@ footer p + p { margin-top: 6px; }
   tbody tr { display: block; padding: 16px 18px; border-bottom: 1px solid var(--line); }
   tbody tr:last-child { border-bottom: 0; }
   tbody th, tbody td { display: block; padding: 2px 0; border: 0; white-space: normal; }
-  .post tbody td::before { color: var(--sub); content: "지금: "; }
-  .post tbody td:last-child::before { content: "개정안: "; }
+  .post tbody td::before, .post tbody td:last-child::before { color: var(--sub); content: attr(data-label) ": "; }
   td:last-child::before { content: "청구 기한 "; color: var(--sub); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
