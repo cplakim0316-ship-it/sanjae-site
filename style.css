@@ -11,6 +11,7 @@
   --line: #d5dae4;
   --signal: #f0d58a;
   --font: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
@@ -26,6 +27,9 @@ h3 { font-size: 21px; font-weight: 600; }
 .lead { color: var(--sub); max-width: 34em; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 20px; top: 10px; z-index: 20; background: #fff; padding: 8px 14px; }
+/* 움직임은 누르는 순간과 내용이 바뀌는 순간에만, 0.2초 안쪽으로 쓴다.
+   아이폰 사파리는 <body ontouchstart="">가 있어야 누르는 동안 :active가 적용된다. */
+@keyframes show { from { opacity: 0; transform: translateY(4px); } }
 
 header { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--line); }
 header .wrap { width: min(1200px, 100% - 40px); display: flex; align-items: center; gap: 24px; min-height: 72px; }
@@ -33,10 +37,11 @@ header .wrap { width: min(1200px, 100% - 40px); display: flex; align-items: cent
 .brand img { width: auto; height: 34px; }
 .brand span { border-left: 1px solid var(--line); padding-left: 16px; font-size: 16px; font-weight: 600; white-space: nowrap; }
 nav { display: flex; gap: 20px; font-size: 16px; white-space: nowrap; }
-nav a { text-decoration: none; padding: 8px 0; }
-nav a:hover { color: var(--navy); text-decoration: underline; text-underline-offset: 6px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 10px 26px; border-radius: 6px; border: 1px solid var(--navy); background: var(--navy); color: #fff; font-weight: 600; text-decoration: none; }
+nav a { text-decoration: none; text-decoration-line: underline; text-decoration-color: transparent; text-underline-offset: 6px; padding: 8px 0; transition: color .16s ease, text-decoration-color .16s ease; }
+nav a:hover { color: var(--navy); text-decoration-color: var(--navy); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 10px 26px; border-radius: 6px; border: 1px solid var(--navy); background: var(--navy); color: #fff; font-weight: 600; text-decoration: none; transition: background-color .16s ease, border-color .16s ease, color .16s ease, transform .12s var(--ease-out); }
 .btn:hover { background: #16295a; }
+.btn:active { transform: scale(.97); }
 .btn.line { background: #fff; color: var(--navy); }
 .btn.line:hover { background: var(--tint); }
 header .btn { white-space: nowrap; min-height: 44px; padding: 6px 18px; font-size: 16px; }
@@ -61,11 +66,12 @@ header .btn { white-space: nowrap; min-height: 44px; padding: 6px 18px; font-siz
 .finder legend, .finder h2 { font-size: 22px; }
 .finder input { position: absolute; opacity: 0; }
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0 24px; }
-.choices label { display: flex; align-items: center; min-height: 52px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; line-height: 1.4; font-size: 17px; }
+.choices label { display: flex; align-items: center; min-height: 52px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; line-height: 1.4; font-size: 17px; -webkit-user-select: none; user-select: none; transition: background-color .16s ease, border-color .16s ease, color .16s ease, transform .12s var(--ease-out); }
 .choices label:hover { border-color: var(--navy); }
+.choices label:active { transform: scale(.98); }
 #s1:checked ~ .choices [for=s1], #s2:checked ~ .choices [for=s2], #s3:checked ~ .choices [for=s3], #s4:checked ~ .choices [for=s4] { background: var(--navy); border-color: var(--navy); color: #fff; font-weight: 600; }
 #s1:focus-visible ~ .choices [for=s1], #s2:focus-visible ~ .choices [for=s2], #s3:focus-visible ~ .choices [for=s3], #s4:focus-visible ~ .choices [for=s4] { outline: 3px solid var(--signal); outline-offset: 2px; }
-.answer { display: none; min-height: 236px; }
+.answer { display: none; min-height: 236px; animation: show .2s var(--ease-out); }
 #s1:checked ~ #a1, #s2:checked ~ #a2, #s3:checked ~ #a3, #s4:checked ~ #a4 { display: block; }
 .answer dt { font-size: 15px; color: var(--sub); }
 .answer dd { margin-bottom: 14px; line-height: 1.6; }
@@ -122,6 +128,7 @@ summary::-webkit-details-marker { display: none; }
 summary::after { content: "+"; position: absolute; right: 8px; top: 18px; font-size: 26px; font-weight: 400; color: var(--gold-ink); }
 details[open] summary::after { content: "−"; }
 details p { padding: 0 44px 26px 0; color: var(--sub); max-width: 46em; }
+details[open] > p { animation: show .2s var(--ease-out); }
 
 .contact { background: var(--navy); color: #fff; }
 .contact .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; }
@@ -137,9 +144,9 @@ details p { padding: 0 44px 26px 0; color: var(--sub); max-width: 46em; }
 
 .posts { border-top: 2px solid var(--ink); }
 .posts a { display: block; padding: 26px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
-.posts a:hover h3 { text-decoration: underline; text-underline-offset: 6px; }
+.posts a:hover h3, .posts a:active h3 { text-decoration-color: var(--ink); }
 .posts time { font-size: 16px; color: var(--gold-ink); font-weight: 500; }
-.posts h3 { margin: 4px 0 6px; font-size: 22px; }
+.posts h3 { margin: 4px 0 6px; font-size: 22px; text-decoration-line: underline; text-decoration-color: transparent; text-underline-offset: 6px; transition: text-decoration-color .16s ease; }
 .posts p { color: var(--sub); max-width: 46em; }
 .more { margin-top: 30px; }
 .post { width: min(720px, 100% - 40px); margin: 0 auto; padding: 64px 0 88px; }
@@ -194,4 +201,8 @@ footer p + p { margin-top: 6px; }
   .post tbody td::before, .post tbody td:last-child::before { color: var(--sub); content: attr(data-label) ": "; }
   td:last-child::before { content: "청구 기한 "; color: var(--sub); }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn:active, .choices label:active { transform: none; }
+  .answer, details[open] > p { animation: none; }
+}

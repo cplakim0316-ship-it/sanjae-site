@@ -39,7 +39,7 @@ def page(title, desc, url, main, extra=""):
 {fonts}
 <link rel="stylesheet" href="/style.css">
 {extra}</head>
-<body>
+<body ontouchstart="">
 <a class="skip" href="#main">본문 바로가기</a>
 {header}
 <main id="main">
