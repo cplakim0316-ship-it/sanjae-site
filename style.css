@@ -157,6 +157,9 @@ details[open] > p { animation: show .2s var(--ease-out); }
 .post .crumb, .post .meta { margin: 0; color: var(--sub); font-size: 16px; }
 .post .meta { padding-bottom: 26px; border-bottom: 1px solid var(--line); margin-bottom: 30px; }
 .post .scroll { margin-top: 18px; }
+.post .clip { width: min(300px, 100%); margin: 30px auto 6px; }
+.post .clip video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 14px; background: var(--navy); }
+.post .clip figcaption { margin-top: 10px; font-size: 15px; color: var(--sub); text-align: center; }
 .post td:last-child { white-space: normal; }
 .post > ul { display: grid; gap: 14px; margin-top: 16px; }
 .post > ul li { padding-left: 18px; border-left: 3px solid var(--gold); }
